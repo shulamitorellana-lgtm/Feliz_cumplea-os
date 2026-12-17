@@ -36,20 +36,23 @@
         .float-slow {
             animation: floatSlow 3s infinite ease-in-out;
         }
-
-        @keyframes spinVinyl {
-            from { transform: rotate(0deg); }
-            to { transform: rotate(360deg); }
-        }
-        .spinning {
-            animation: spinVinyl 3.5s linear infinite;
-        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col justify-between items-center text-slate-100 relative select-none">
 
 <!-- Capa de destellos -->
 <div class="fixed inset-0 stars-bg pointer-events-none z-0"></div>
+
+<!-- Audio de fondo (se activa tras ingresar la contraseña) -->
+<audio id="bg-music" loop preload="auto">
+    <source src="https://drive.google.com/uc?export=download&id=1dCa4gB0ExPSg_iE6lm1u6Ct9jcM7H2_W" type="audio/mpeg">
+    <source src="cancion.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Botón discreto de música (visible tras pasar la contraseña) -->
+<button id="music-toggle" onclick="toggleMusic()" class="hidden fixed top-4 right-4 z-20 bg-slate-900/90 hover:bg-slate-800 text-amber-300 border border-amber-400/50 text-xs font-bold px-3.5 py-2 rounded-full shadow-lg transition">
+    🎵 Música: ON
+</button>
 
 <!-- CONTENEDOR PRINCIPAL -->
 <main id="app-container" class="w-full max-w-md min-h-screen flex flex-col items-center justify-center p-5 relative z-10 pb-10">
@@ -142,7 +145,7 @@
                 </div>
                 <div>
                     <p class="text-amber-300 font-bold text-base">Nuestros Momentos</p>
-                    <p class="text-slate-400 text-xs">Recuerdos juntos y una canción</p>
+                    <p class="text-slate-400 text-xs">Recuerdos juntos</p>
                 </div>
             </div>
 
@@ -180,7 +183,7 @@
         </button>
     </section>
 
-    <!-- SUB-SECCIÓN 2: FOTOS ENTRE DOS PERSONAS + CANCIÓN -->
+    <!-- SUB-SECCIÓN 2: FOTOS ENTRE DOS PERSONAS -->
     <section id="section-fotos" class="w-full flex flex-col items-center text-center space-y-4 hidden">
         <h2 class="text-2xl font-extrabold text-amber-300">Tú y Yo 📸</h2>
         <p class="text-slate-300 text-xs">Un pedacito de nuestros mejores momentos juntos</p>
@@ -204,25 +207,12 @@
             </div>
         </div>
 
-        <!-- Foto 3 (Principal / Horizontal) -->
+        <!-- Foto 3 (Más alta y destacada) -->
         <div class="bg-white p-2.5 pb-5 rounded-lg shadow-xl w-full transform -rotate-1 mt-1">
-            <div class="h-44 w-full bg-slate-200 rounded overflow-hidden flex items-center justify-center">
+            <div class="h-64 w-full bg-slate-200 rounded overflow-hidden flex items-center justify-center">
                 <img src="https://drive.google.com/thumbnail?id=1JL6qB0-qWb9FT4xBjTiQHh00cf1D1UKO&sz=w1000" class="w-full h-full object-cover" alt="Nosotros 3">
             </div>
             <p class="text-xs text-slate-800 mt-2 font-bold">Que vengan muchos más momentos así ✨</p>
-        </div>
-
-        <!-- Reproductor de canción en vinilo -->
-        <div onclick="openSongInYouTube()" class="flex items-center gap-4 bg-slate-900/90 p-3 rounded-2xl border border-amber-400/50 w-full justify-between cursor-pointer hover:bg-slate-800 transition mt-1">
-            <div class="text-left">
-                <p class="text-amber-300 font-bold text-xs">Toca para escuchar en YouTube:</p>
-                <p class="text-white text-sm font-semibold">Sunflower 🌻 (Post Malone, Swae Lee)</p>
-            </div>
-            <div class="relative flex items-center justify-center">
-                <div id="vinyl-disc" class="w-14 h-14 bg-black rounded-full border-4 border-slate-700 flex items-center justify-center shadow-xl">
-                    <div class="w-5 h-5 bg-amber-400 rounded-full border-2 border-white"></div>
-                </div>
-            </div>
         </div>
 
         <button onclick="goToMenu()" class="bg-slate-800 text-amber-300 border border-amber-400/40 font-bold px-6 py-2 rounded-full shadow hover:bg-slate-700 transition">
@@ -258,6 +248,7 @@
 <script>
     let currentPass = "";
     const correctPass = "1712";
+    let musicPlaying = false;
 
     function updateDots() {
         const dots = document.querySelectorAll('.slot-dot');
@@ -286,10 +277,43 @@
         updateDots();
     }
 
+    function startBackgroundMusic() {
+        const audio = document.getElementById('bg-music');
+        const toggleBtn = document.getElementById('music-toggle');
+        toggleBtn.classList.remove('hidden');
+
+        audio.play().then(() => {
+            musicPlaying = true;
+            toggleBtn.innerText = "🎵 Música: ON";
+        }).catch(() => {
+            musicPlaying = false;
+            toggleBtn.innerText = "🔇 Toca para música";
+        });
+    }
+
+    function toggleMusic() {
+        const audio = document.getElementById('bg-music');
+        const toggleBtn = document.getElementById('music-toggle');
+
+        if (audio.paused) {
+            audio.play().then(() => {
+                musicPlaying = true;
+                toggleBtn.innerText = "🎵 Música: ON";
+            }).catch(() => {
+                toggleBtn.innerText = "⚠️ Sin audio";
+            });
+        } else {
+            audio.pause();
+            musicPlaying = false;
+            toggleBtn.innerText = "🔇 Música: OFF";
+        }
+    }
+
     function verifyPassword() {
         if (currentPass === correctPass) {
             document.getElementById('screen-password').classList.add('hidden');
             document.getElementById('screen-envelope').classList.remove('hidden');
+            startBackgroundMusic();
         } else {
             alert("Contraseña incorrecta. Pista: Día y mes de tu cumpleaños (17/12)");
             clearPass();
@@ -318,14 +342,6 @@
         document.getElementById('section-carta').classList.add('hidden');
         document.getElementById('section-fotos').classList.add('hidden');
         document.getElementById('section-deseo').classList.add('hidden');
-    }
-
-    function openSongInYouTube() {
-        const disc = document.getElementById('vinyl-disc');
-        disc.classList.add('spinning');
-        setTimeout(() => {
-            window.open('https://youtu.be/ApXoWvfEYVU', '_blank');
-        }, 300);
     }
 </script>
 </body>
