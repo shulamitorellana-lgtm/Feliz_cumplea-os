@@ -1,336 +1,335 @@
-<!DOCTYPE html> 
-<html lang="es"> 
-<head> 
-    <meta charset="UTF-8"> 
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"> 
-    <title>Para Jimmy de Shulamit - Hot Wheels Experience</title> 
-    <script src="https://cdn.tailwindcss.com"></script> 
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Special+Elite&display=swap" rel="stylesheet"> 
-    <style> 
-        body { 
-            font-family: 'Fredoka', sans-serif; 
-            background-color: #3b82f6; 
-            background-image: linear-gradient(45deg, #2563eb 25%, transparent 25%), linear-gradient(-45deg, #2563eb 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #2563eb 75%), linear-gradient(-45deg, transparent 75%, #2563eb 75%); 
-            background-size: 40px 40px; 
-            background-position: 0 0, 0 20px, 20px -20px, -20px 0px; 
-            overflow-x: hidden; 
-            touch-action: manipulation; 
-        } 
-        .typewriter { 
-            font-family: 'Special Elite', cursive; 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>¡Feliz Cumpleaños, Jimmy! - De Shulamit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: radial-gradient(circle at top, #1e293b 0%, #0f172a 60%, #020617 100%);
+            background-attachment: fixed;
+            overflow-x: hidden;
+            touch-action: manipulation;
+        }
+        .typewriter {
+            font-family: 'Special Elite', cursive;
         }
 
-        @keyframes spinVinyl { 
-            from { transform: rotate(0deg); } 
-            to { transform: rotate(360deg); } 
-        } 
-        .spinning { animation: spinVinyl 3s linear infinite; } 
-
-        @keyframes trophyFloat {
-            0% { transform: translateY(0px) scale(1); }
-            50% { transform: translateY(-10px) scale(1.05); }
-            100% { transform: translateY(0px) scale(1); }
+        /* Destellos dorados sutiles en el fondo */
+        .stars-bg {
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #fde68a, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 90px 120px, #f59e0b, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 180px 60px, #ffffff, rgba(0,0,0,0)),
+                radial-gradient(1.5px 1.5px at 260px 190px, #fcd34d, rgba(0,0,0,0));
+            background-size: 300px 300px;
+            opacity: 0.35;
         }
-        .trophy-bounce {
-            animation: trophyFloat 2.5s infinite ease-in-out;
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
         }
-    </style> 
-</head> 
-<body class="min-h-screen flex flex-col justify-between items-center text-slate-800 relative select-none">
+        .float-slow {
+            animation: floatSlow 3s infinite ease-in-out;
+        }
 
-<!-- Audio Efecto de Vehículo -->
-<audio id="engineAudio" loop preload="auto">
-    <source src="https://assets.mixkit.co/active_storage/sfx/2809/2809-preview.mp3" type="audio/mpeg">
-</audio>
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .spinning {
+            animation: spinVinyl 3.5s linear infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between items-center text-slate-100 relative select-none">
 
-<!-- CONTENEDOR PRINCIPAL --> 
-<main id="app-container" class="w-full max-w-md min-h-screen flex flex-col items-center justify-center p-4 relative z-10 pb-10">
+<!-- Capa de destellos -->
+<div class="fixed inset-0 stars-bg pointer-events-none z-0"></div>
 
-    <!-- PANTALLA 1: PASSWORD --> 
-    <section id="screen-password" class="w-full flex flex-col items-center text-center space-y-6"> 
-        <div class="text-xs uppercase tracking-widest bg-yellow-300 text-blue-900 font-bold px-3 py-1 rounded-full shadow"> 
-            Sitio Web Personalizado 
-        </div> 
-        <h1 class="text-3xl font-extrabold text-yellow-300 drop-shadow-[0_2px_2px_rgba(0,0,0,0.8)]"> 
-            Ingresa la contraseña 
-        </h1> 
-        <p class="text-white text-sm font-semibold">Pista: Fecha especial (DDMM)</p>
+<!-- CONTENEDOR PRINCIPAL -->
+<main id="app-container" class="w-full max-w-md min-h-screen flex flex-col items-center justify-center p-5 relative z-10 pb-10">
 
-        <div id="pass-dots" class="flex gap-3 my-2"> 
-            <div class="w-12 h-14 bg-yellow-300 border-4 border-amber-500 rounded-xl flex items-center justify-center text-2xl font-bold shadow-md slot-dot">_</div> 
-            <div class="w-12 h-14 bg-yellow-300 border-4 border-amber-500 rounded-xl flex items-center justify-center text-2xl font-bold shadow-md slot-dot">_</div> 
-            <div class="w-12 h-14 bg-yellow-300 border-4 border-amber-500 rounded-xl flex items-center justify-center text-2xl font-bold shadow-md slot-dot">_</div> 
-            <div class="w-12 h-14 bg-yellow-300 border-4 border-amber-500 rounded-xl flex items-center justify-center text-2xl font-bold shadow-md slot-dot">_</div> 
+    <!-- PANTALLA 1: CONTRASEÑA -->
+    <section id="screen-password" class="w-full flex flex-col items-center text-center space-y-5">
+        <div class="text-xs uppercase tracking-widest bg-amber-400/20 text-amber-300 border border-amber-400/40 font-bold px-4 py-1 rounded-full">
+            Edición Especial de Cumpleaños
+        </div>
+        <h1 class="text-3xl font-extrabold text-white tracking-tight">
+            Ingresa la contraseña
+        </h1>
+        <p class="text-slate-300 text-sm font-medium">Pista: El día que celebramos tu vida (DDMM)</p>
+
+        <!-- Puntos de contraseña -->
+        <div id="pass-dots" class="flex gap-3 my-2">
+            <div class="w-12 h-14 bg-slate-800/90 border-2 border-amber-400/70 rounded-xl flex items-center justify-center text-2xl font-bold text-amber-300 shadow-lg slot-dot">_</div>
+            <div class="w-12 h-14 bg-slate-800/90 border-2 border-amber-400/70 rounded-xl flex items-center justify-center text-2xl font-bold text-amber-300 shadow-lg slot-dot">_</div>
+            <div class="w-12 h-14 bg-slate-800/90 border-2 border-amber-400/70 rounded-xl flex items-center justify-center text-2xl font-bold text-amber-300 shadow-lg slot-dot">_</div>
+            <div class="w-12 h-14 bg-slate-800/90 border-2 border-amber-400/70 rounded-xl flex items-center justify-center text-2xl font-bold text-amber-300 shadow-lg slot-dot">_</div>
         </div>
 
-        <div class="w-full h-20 flex items-center justify-center my-2"> 
-            <img src="https://lh3.googleusercontent.com/d/19tC1o7puArsMDWlwdX4I3_sV0pNtYAky" alt="Vehículo" class="max-h-full max-w-full object-contain filter drop-shadow-md"> 
+        <div class="text-4xl my-1 float-slow">🎂</div>
+
+        <!-- Teclado numérico -->
+        <div class="grid grid-cols-3 gap-3 w-4/5 max-w-xs">
+            <button onclick="pressNum('1')" class="bg-slate-800 hover:bg-slate-700 text-amber-200 text-2xl font-bold py-3 rounded-2xl shadow-lg border border-slate-600/60 active:scale-95 transition">1</button>
+            <button onclick="pressNum('2')" class="bg-slate-800 hover:bg-slate-700 text-amber-200 text-2xl font-bold py-3 rounded-2xl shadow-lg border border-slate-600/60 active:scale-95 transition">2</button>
+            <button onclick="pressNum('3')" class="bg-slate-800 hover:bg-slate-700 text-amber-200 text-2xl font-bold py-3 rounded-2xl shadow-lg border border-slate-600/60 active:scale-95 transition">3</button>
+            <button onclick="pressNum('4')" class="bg-slate-800 hover:bg-slate-700 text-amber-200 text-2xl font-bold py-3 rounded-2xl shadow-lg border border-slate-600/60 active:scale-95 transition">4</button>
+            <button onclick="pressNum('5')" class="bg-slate-800 hover:bg-slate-700 text-amber-200 text-2xl font-bold py-3 rounded-2xl shadow-lg border border-slate-600/60 active:scale-95 transition">5</button>
+            <button onclick="pressNum('6')" class="bg-slate-800 hover:bg-slate-700 text-amber-200 text-2xl font-bold py-3 rounded-2xl shadow-lg border border-slate-600/60 active:scale-95 transition">6</button>
+            <button onclick="pressNum('7')" class="bg-slate-800 hover:bg-slate-700 text-amber-200 text-2xl font-bold py-3 rounded-2xl shadow-lg border border-slate-600/60 active:scale-95 transition">7</button>
+            <button onclick="pressNum('8')" class="bg-slate-800 hover:bg-slate-700 text-amber-200 text-2xl font-bold py-3 rounded-2xl shadow-lg border border-slate-600/60 active:scale-95 transition">8</button>
+            <button onclick="pressNum('9')" class="bg-slate-800 hover:bg-slate-700 text-amber-200 text-2xl font-bold py-3 rounded-2xl shadow-lg border border-slate-600/60 active:scale-95 transition">9</button>
+            <div></div>
+            <button onclick="pressNum('0')" class="bg-slate-800 hover:bg-slate-700 text-amber-200 text-2xl font-bold py-3 rounded-2xl shadow-lg border border-slate-600/60 active:scale-95 transition">0</button>
+            <button onclick="clearPass()" class="bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold py-3 rounded-2xl shadow-lg border border-amber-400/50 active:scale-95 transition">Borrar</button>
         </div>
 
-        <div class="grid grid-cols-3 gap-3 w-4/5 max-w-xs"> 
-            <button onclick="pressNum('1')" class="bg-red-600 hover:bg-red-500 text-yellow-100 text-2xl font-bold py-3 rounded-2xl shadow-lg border-b-4 border-red-800 active:scale-95 transition">1</button> 
-            <button onclick="pressNum('2')" class="bg-red-600 hover:bg-red-500 text-yellow-100 text-2xl font-bold py-3 rounded-2xl shadow-lg border-b-4 border-red-800 active:scale-95 transition">2</button> 
-            <button onclick="pressNum('3')" class="bg-red-600 hover:bg-red-500 text-yellow-100 text-2xl font-bold py-3 rounded-2xl shadow-lg border-b-4 border-red-800 active:scale-95 transition">3</button> 
-            <button onclick="pressNum('4')" class="bg-red-600 hover:bg-red-500 text-yellow-100 text-2xl font-bold py-3 rounded-2xl shadow-lg border-b-4 border-red-800 active:scale-95 transition">4</button> 
-            <button onclick="pressNum('5')" class="bg-red-600 hover:bg-red-500 text-yellow-100 text-2xl font-bold py-3 rounded-2xl shadow-lg border-b-4 border-red-800 active:scale-95 transition">5</button> 
-            <button onclick="pressNum('6')" class="bg-red-600 hover:bg-red-500 text-yellow-100 text-2xl font-bold py-3 rounded-2xl shadow-lg border-b-4 border-red-800 active:scale-95 transition">6</button> 
-            <button onclick="pressNum('7')" class="bg-red-600 hover:bg-red-500 text-yellow-100 text-2xl font-bold py-3 rounded-2xl shadow-lg border-b-4 border-red-800 active:scale-95 transition">7</button> 
-            <button onclick="pressNum('8')" class="bg-red-600 hover:bg-red-500 text-yellow-100 text-2xl font-bold py-3 rounded-2xl shadow-lg border-b-4 border-red-800 active:scale-95 transition">8</button> 
-            <button onclick="pressNum('9')" class="bg-red-600 hover:bg-red-500 text-yellow-100 text-2xl font-bold py-3 rounded-2xl shadow-lg border-b-4 border-red-800 active:scale-95 transition">9</button> 
-            <div></div> 
-            <button onclick="pressNum('0')" class="bg-red-600 hover:bg-red-500 text-yellow-100 text-2xl font-bold py-3 rounded-2xl shadow-lg border-b-4 border-red-800 active:scale-95 transition">0</button> 
-            <button onclick="clearPass()" class="bg-amber-500 hover:bg-amber-400 text-white text-xs font-bold py-3 rounded-2xl shadow-lg border-b-4 border-amber-700 active:scale-95 transition">Borrar</button> 
-        </div>
-
-        <button onclick="verifyPassword()" class="mt-4 bg-yellow-400 hover:bg-yellow-300 text-red-700 font-extrabold px-8 py-3 rounded-full shadow-xl border-2 border-yellow-200 tracking-wider text-lg uppercase animate-bounce"> ENTRAR </button> 
+        <button onclick="verifyPassword()" class="mt-3 bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-extrabold px-10 py-3 rounded-full shadow-xl tracking-wider text-base uppercase transition transform hover:scale-105">
+            Entrar
+        </button>
     </section>
 
-    <!-- PANTALLA 2: SOBRE --> 
-    <section id="screen-envelope" class="w-full flex flex-col items-center text-center space-y-4 hidden"> 
-        <div class="text-xs uppercase tracking-widest bg-yellow-300 text-blue-900 font-bold px-3 py-1 rounded-full shadow"> 
-            Para Jimmy de Shulamit 
-        </div> 
-        <h2 class="text-3xl font-extrabold text-yellow-300 drop-shadow">¡Hola, Jimmy!</h2> 
-        <p class="text-yellow-100 text-lg italic font-semibold">Tengo esto para ti...</p>
+    <!-- PANTALLA 2: SOBRE / BIENVENIDA -->
+    <section id="screen-envelope" class="w-full flex flex-col items-center text-center space-y-5 hidden">
+        <div class="text-xs uppercase tracking-widest bg-amber-400/20 text-amber-300 border border-amber-400/40 font-bold px-4 py-1 rounded-full">
+            Para Jimmy de Shulamit
+        </div>
+        <h2 class="text-3xl font-extrabold text-amber-300">¡Feliz Cumpleaños, Jimmy! 🎉</h2>
+        <p class="text-slate-300 text-base italic">Preparé este pequeño espacio solo para ti...</p>
 
-        <div class="w-full bg-blue-900 border-4 border-blue-200 rounded-3xl p-6 shadow-2xl relative mt-4"> 
-            <div class="bg-amber-50 p-4 rounded-xl border-2 border-dashed border-blue-400 typewriter text-sm text-blue-900 shadow-inner"> 
-                "Con cariño." 
-            </div> 
-            <div class="mt-4 flex justify-center"> 
-                <button onclick="goToMenu()" class="bg-yellow-400 hover:bg-yellow-300 text-blue-900 font-bold px-6 py-3 rounded-full shadow-lg border-2 border-yellow-200 flex items-center gap-2 animate-pulse"> 
-                    💙 Click para ver tu sorpresa 
-                </button> 
-            </div> 
-        </div> 
+        <div class="w-full bg-slate-900/90 border border-amber-400/40 rounded-3xl p-6 shadow-2xl relative mt-2">
+            <div class="text-5xl mb-4 float-slow">✉️</div>
+            <div class="bg-slate-800/80 p-4 rounded-xl border border-dashed border-amber-400/50 typewriter text-sm text-amber-100 shadow-inner">
+                "Hoy celebramos un año más de tu vida y quería recordarte lo especial que eres para mí."
+            </div>
+            <div class="mt-6 flex justify-center">
+                <button onclick="goToMenu()" class="bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-bold px-7 py-3 rounded-full shadow-lg flex items-center gap-2 transition transform hover:scale-105">
+                    ✨ Abrir mi regalo
+                </button>
+            </div>
+        </div>
     </section>
 
-     <!-- PANTALLA 3: MENÚ --> 
-    <section id="screen-menu" class="w-full flex flex-col items-center text-center space-y-4 hidden"> 
-        <div class="text-xs uppercase tracking-widest bg-yellow-300 text-blue-900 font-bold px-3 py-1 rounded-full shadow"> 
-            ¡Regalos para ti! 
-        </div> 
-        <h2 class="text-2xl font-extrabold text-yellow-300 drop-shadow">Haz click en cada uno.</h2>
+    <!-- PANTALLA 3: MENÚ PRINCIPAL -->
+    <section id="screen-menu" class="w-full flex flex-col items-center text-center space-y-4 hidden">
+        <div class="text-xs uppercase tracking-widest bg-amber-400/20 text-amber-300 border border-amber-400/40 font-bold px-4 py-1 rounded-full">
+            17 de Diciembre • ¡Tu Día!
+        </div>
+        <h2 class="text-2xl font-extrabold text-white">Elige una sorpresa</h2>
 
         <div class="w-full flex flex-col gap-4 my-2">
-            <div onclick="openSection('section-duke')" class="bg-white p-3 pb-4 rounded-xl shadow-xl transform -rotate-1 cursor-pointer hover:scale-105 transition border-2 border-yellow-300"> 
-                <div class="h-32 w-full overflow-hidden rounded relative bg-slate-100 flex items-center justify-center"> 
-                    <img src="https://lh3.googleusercontent.com/d/19tC1o7puArsMDWlwdX4I3_sV0pNtYAky" class="w-full h-full object-cover" alt="KTM Duke 390"> 
-                </div> 
-                <p class="text-slate-800 font-bold text-sm mt-2">🎁 KTM Duke 390 (Sorpresa 1)</p> 
+            <!-- Opción 1: Carta -->
+            <div onclick="openSection('section-carta')" class="bg-slate-900/90 p-4 rounded-2xl shadow-xl cursor-pointer hover:scale-[1.02] transition border border-amber-400/40 flex items-center gap-4 text-left">
+                <div class="w-14 h-14 bg-amber-400/20 rounded-xl flex items-center justify-center text-3xl border border-amber-400/30 shrink-0">
+                    📜
+                </div>
+                <div>
+                    <p class="text-amber-300 font-bold text-base">Una Carta para Ti</p>
+                    <p class="text-slate-400 text-xs">Palabras que quería decirte hoy</p>
+                </div>
             </div>
 
-            <div onclick="openSection('section-urus')" class="bg-white p-3 pb-4 rounded-xl shadow-xl transform rotate-2 cursor-pointer hover:scale-105 transition border-2 border-yellow-300"> 
-                <div class="h-32 w-full overflow-hidden rounded relative bg-slate-100 flex items-center justify-center"> 
-                    
-                    <img src="https://lh3.googleusercontent.com/d/1pd03UrykCs5nvzVGCuSBNRkd8GnpPUP4" class="w-full h-full object-cover" alt="Honda XBlade 160"> 
-                </div> 
-                <p class="text-slate-800 font-bold text-sm mt-2">🎁 Lamborghini Urus (Sorpresa 2)</p> 
+            <!-- Opción 2: Fotos de nosotros -->
+            <div onclick="openSection('section-fotos')" class="bg-slate-900/90 p-4 rounded-2xl shadow-xl cursor-pointer hover:scale-[1.02] transition border border-amber-400/40 flex items-center gap-4 text-left">
+                <div class="w-14 h-14 bg-amber-400/20 rounded-xl flex items-center justify-center text-3xl border border-amber-400/30 shrink-0">
+                    📸
+                </div>
+                <div>
+                    <p class="text-amber-300 font-bold text-base">Nuestros Momentos</p>
+                    <p class="text-slate-400 text-xs">Recuerdos juntos y una canción</p>
+                </div>
             </div>
 
-            <div onclick="openSection('section-xblade')" class="bg-white p-3 pb-4 rounded-xl shadow-xl transform -rotate-2 cursor-pointer hover:scale-105 transition border-2 border-yellow-300"> 
-                <div class="h-32 w-full overflow-hidden rounded relative bg-slate-100 flex items-center justify-center"> 
-                     <img src="https://lh3.googleusercontent.com/d/1w_wY__QTBQ7NsMc1o7RmxnAhSMKqEI34" class="w-full h-full object-cover" alt="Lamborghini Urus">
-                </div> 
-                <p class="text-slate-800 font-bold text-sm mt-2">🎁 Honda XBlade 160 (Sorpresa 3)</p> 
+            <!-- Opción 3: Deseo de cumpleaños -->
+            <div onclick="openSection('section-deseo')" class="bg-slate-900/90 p-4 rounded-2xl shadow-xl cursor-pointer hover:scale-[1.02] transition border border-amber-400/40 flex items-center gap-4 text-left">
+                <div class="w-14 h-14 bg-amber-400/20 rounded-xl flex items-center justify-center text-3xl border border-amber-400/30 shrink-0">
+                    🥂
+                </div>
+                <div>
+                    <p class="text-amber-300 font-bold text-base">Brindo por Ti</p>
+                    <p class="text-slate-400 text-xs">Mis mejores deseos para tu nuevo año</p>
+                </div>
             </div>
         </div>
 
-        
-        <button onclick="goToEnvelope()" class="mt-2 bg-blue-900 text-yellow-300 border-2 border-yellow-300 font-bold px-6 py-2 rounded-full shadow hover:bg-blue-800"> VOLVER </button> 
+        <button onclick="goToEnvelope()" class="mt-2 bg-slate-800 text-amber-300 border border-amber-400/40 font-bold px-6 py-2 rounded-full shadow hover:bg-slate-700 transition">
+            Volver
+        </button>
     </section>
 
-    <!-- SUB-SECCIÓN 1: KTM DUKE --> 
-    <section id="section-duke" class="w-full flex flex-col items-center text-center space-y-4 hidden"> 
-        <h2 class="text-2xl font-extrabold text-yellow-300">Una Carta para Ti...</h2> 
-        <div class="bg-amber-50 p-5 rounded-2xl border-4 border-blue-400 text-blue-900 typewriter text-xs sm:text-sm text-left shadow-2xl space-y-3"> 
-            <p>Jimmy,</p>
-            <p>Quiero darte las gracias por todo,</p> 
-            <p>por tu linda sonrisa todas las noches,</p> 
-            <p>cuando lo único que espero es que el día termine,</p> 
-            <p>gracias por mirarme con tus hermosos ojos,</p> 
-            <p>por darme confianza, demostrarme interés,</p> 
-            <p>por preguntarme cómo me fue,</p> 
-            <p>por estar ahí, a mí lado, por estar para mí,</p> 
-            <p>porque haces de mis días más llevaderos,</p> 
-            <p>por eso de lunes a viernes te espero, en el </p> 
-            <p>mismo lugar donde nos conocimos, el lugar donde todo </p> 
-            <p>comenzaría, por eso miro hacia la puerta esperando que </p> 
-            <p>seas tú... el que atraviese esa puerta.</p> 
-
-            <p class="font-bold text-center pt-2">Te quiero hasta la meta y mucho más. 💖🏁</p> 
-            <p class="text-right text-xs font-bold">Con cariño de: Shulamit</p> 
-        </div> 
-        <button onclick="goToMenu()" class="bg-blue-900 text-yellow-300 border-2 border-yellow-300 font-bold px-6 py-2 rounded-full shadow hover:bg-blue-800"> VOLVER </button> 
+    <!-- SUB-SECCIÓN 1: LA CARTA -->
+    <section id="section-carta" class="w-full flex flex-col items-center text-center space-y-4 hidden">
+        <h2 class="text-2xl font-extrabold text-amber-300">Para ti, en tu cumpleaños</h2>
+        <div class="bg-[#fdfbf7] p-6 rounded-2xl border-2 border-amber-400/80 text-slate-800 typewriter text-xs sm:text-sm text-left shadow-2xl space-y-3 leading-relaxed">
+            <p class="font-bold text-amber-800">Querido Jimmy,</p>
+            <p>Hoy 17 de diciembre celebro la suerte de haber coincidido contigo.</p>
+            <p>Gracias por ser una persona increíble, por tu sonrisa, por la calma que transmites y por cada momento que compartimos juntos.</p>
+            <p>En este nuevo año de vida te deseo mucha salud, éxito en cada meta que te propongas, tranquilidad y motivos de sobra para seguir sonriendo.</p>
+            <p>Ojalá la vida nos siga regalando muchos más días, risas y recuerdos juntos.</p>
+            <p class="font-bold text-center pt-3 text-slate-900">¡Feliz cumpleaños, Jimmy! 🎂✨</p>
+            <p class="text-right text-xs font-bold text-amber-800">Con todo mi cariño, Shulamit</p>
+        </div>
+        <button onclick="goToMenu()" class="bg-slate-800 text-amber-300 border border-amber-400/40 font-bold px-6 py-2 rounded-full shadow hover:bg-slate-700 transition">
+            Volver
+        </button>
     </section>
 
-    <!-- SUB-SECCIÓN 2: LAMBORGHINI URUS --> 
-    <section id="section-urus" class="w-full flex flex-col items-center text-center space-y-3 hidden"> 
-        <h2 class="text-2xl font-extrabold text-yellow-300">Una Canción y Recuerdos</h2> 
+    <!-- SUB-SECCIÓN 2: FOTOS ENTRE DOS PERSONAS + CANCIÓN -->
+    <section id="section-fotos" class="w-full flex flex-col items-center text-center space-y-4 hidden">
+        <h2 class="text-2xl font-extrabold text-amber-300">Tú y Yo 📸</h2>
+        <p class="text-slate-300 text-xs">Un pedacito de nuestros mejores momentos juntos</p>
 
-        <!-- ENLACE CON PORTADA PARA EL VIDEO DE RECUERDOS -->
-        <a href="https://youtu.be/Sinhq6emCZ0" target="_blank" rel="noopener noreferrer" class="w-full block rounded-xl overflow-hidden shadow-xl border-2 border-yellow-300 relative group cursor-pointer">
-            <div class="relative w-full h-48 bg-slate-900 flex items-center justify-center overflow-hidden">
-                <img src="https://img.youtube.com/vi/Sinhq6emCZ0/hqdefault.jpg" alt="Ver Video Especial" class="w-full h-full object-contain group-hover:scale-105 transition duration-300 opacity-90">
-                <div class="absolute inset-0 flex flex-col items-center justify-center bg-black/30 group-hover:bg-black/10 transition">
-                    <div class="w-16 h-16 bg-red-600 rounded-full flex items-center justify-center shadow-2xl border-2 border-white animate-pulse">
-                        <svg class="w-8 h-8 text-white fill-current translate-x-0.5" viewBox="0 0 24 24">
-                            <path d="M8 5v14l11-7z"/>
-                        </svg>
-                    </div>
-                    <span class="mt-2 text-white text-xs font-bold bg-black/60 px-3 py-1 rounded-full border border-white/40">Toca para reproducir video</span>
+        <!-- Galería estilo Polaroid para dos personas -->
+        <div class="grid grid-cols-2 gap-3 w-full">
+            <!-- Foto 1 -->
+            <div class="bg-white p-2 pb-4 rounded-lg shadow-xl transform -rotate-2">
+                <div class="h-32 w-full bg-slate-200 rounded overflow-hidden flex items-center justify-center">
+                    <!-- REEMPLAZA EL ENLACE src POR LA FOTO 1 DE USTEDES -->
+                    <img src="https://placehold.co/300x300/1e293b/fbbf24?text=Foto+1+(Shulamit+y+Jimmy)" class="w-full h-full object-cover" alt="Nosotros 1">
+                </div>
+                <p class="text-[11px] text-slate-800 mt-2 font-bold">Nuestro primer recuerdo</p>
+            </div>
+
+            <!-- Foto 2 -->
+            <div class="bg-white p-2 pb-4 rounded-lg shadow-xl transform rotate-2">
+                <div class="h-32 w-full bg-slate-200 rounded overflow-hidden flex items-center justify-center">
+                    <!-- REEMPLAZA EL ENLACE src POR LA FOTO 2 DE USTEDES -->
+                    <img src="https://placehold.co/300x300/0f172a/fbbf24?text=Foto+2+(Nosotros)" class="w-full h-full object-cover" alt="Nosotros 2">
+                </div>
+                <p class="text-[11px] text-slate-800 mt-2 font-bold">Mi momento favorito</p>
+            </div>
+        </div>
+
+        <!-- Foto 3 (Principal / Horizontal) -->
+        <div class="bg-white p-2.5 pb-5 rounded-lg shadow-xl w-full transform -rotate-1 mt-1">
+            <div class="h-44 w-full bg-slate-200 rounded overflow-hidden flex items-center justify-center">
+                <!-- REEMPLAZA EL ENLACE src POR LA FOTO 3 DE USTEDES -->
+                <img src="https://placehold.co/500x300/1e293b/fbbf24?text=Nuestra+Foto+Especial+Juntos" class="w-full h-full object-cover" alt="Nosotros 3">
+            </div>
+            <p class="text-xs text-slate-800 mt-2 font-bold">Que vengan muchos más momentos así ✨</p>
+        </div>
+
+        <!-- Reproductor de canción en vinilo -->
+        <div onclick="openSongInYouTube()" class="flex items-center gap-4 bg-slate-900/90 p-3 rounded-2xl border border-amber-400/50 w-full justify-between cursor-pointer hover:bg-slate-800 transition mt-1">
+            <div class="text-left">
+                <p class="text-amber-300 font-bold text-xs">Toca para escuchar en YouTube:</p>
+                <p class="text-white text-sm font-semibold">Sunflower 🌻 (Post Malone, Swae Lee)</p>
+            </div>
+            <div class="relative flex items-center justify-center">
+                <div id="vinyl-disc" class="w-14 h-14 bg-black rounded-full border-4 border-slate-700 flex items-center justify-center shadow-xl">
+                    <div class="w-5 h-5 bg-amber-400 rounded-full border-2 border-white"></div>
                 </div>
             </div>
-        </a>
+        </div>
 
-        <!-- Fotos -->
-        <div class="flex gap-2 justify-center w-full my-2"> 
-            <div class="bg-white p-2 pb-5 rounded shadow-md transform -rotate-2 w-1/2"> 
-                <div class="h-28 w-full bg-slate-100 rounded overflow-hidden flex items-center justify-center">
-                    <img src="https://lh3.googleusercontent.com/d/1oefFj9qNAumTkBeWmK0NMWy7i4Ryd0lm" class="w-full h-full object-contain" alt="Momento 1"> 
-                </div>
-                <p class="text-[10px] text-slate-700 mt-1 font-bold">Momento 1</p> 
-            </div> 
-            <div class="bg-white p-2 pb-5 rounded shadow-md transform rotate-2 w-1/2"> 
-                <div class="h-28 w-full bg-slate-100 rounded overflow-hidden flex items-center justify-center">
-                    <img src="https://lh3.googleusercontent.com/d/1o8eIcqIidm814j4jq8nJB_SoCQO0SVPI" class="w-full h-full object-contain" alt="Momento 2"> 
-                </div>
-                <p class="text-[10px] text-slate-700 mt-1 font-bold">Momento 2</p> 
-            </div> 
-        </div> 
-
-        <!-- ENLACE EN DISCO DE VINILO (SUNFLOWER DE POST MALONE) -->
-        <div onclick="openSongInYouTube()" class="flex items-center gap-4 bg-blue-950/60 p-3 rounded-2xl border border-yellow-300 w-full justify-between cursor-pointer hover:bg-blue-900/80 transition"> 
-            <div class="text-left"> 
-                <p class="text-yellow-300 font-bold text-xs">Toca para escuchar en YouTube:</p> 
-                <p class="text-white text-sm font-semibold">Sunflower 🌻 (Post Malone, Swae Lee)</p> 
-            </div> 
-            <div class="relative flex items-center justify-center"> 
-                <div id="vinyl-disc" class="w-16 h-16 bg-black rounded-full border-4 border-slate-700 flex items-center justify-center shadow-xl"> 
-                    <div class="w-6 h-6 bg-cyan-400 rounded-full border-2 border-white"></div> 
-                </div> 
-            </div> 
-        </div> 
-
-        <button onclick="goToMenu()" class="bg-blue-900 text-yellow-300 border-2 border-yellow-300 font-bold px-6 py-2 rounded-full shadow hover:bg-blue-800 mt-2"> VOLVER </button> 
+        <button onclick="goToMenu()" class="bg-slate-800 text-amber-300 border border-amber-400/40 font-bold px-6 py-2 rounded-full shadow hover:bg-slate-700 transition">
+            Volver
+        </button>
     </section>
 
-    <!-- SUB-SECCIÓN 3: HONDA XBLADE --> 
-    <section id="section-xblade" class="w-full flex flex-col items-center text-center space-y-4 hidden"> 
-        <h2 class="text-2xl font-extrabold text-yellow-300">Con todo mi cariño</h2> 
+    <!-- SUB-SECCIÓN 3: DESEO FINAL -->
+    <section id="section-deseo" class="w-full flex flex-col items-center text-center space-y-4 hidden">
+        <h2 class="text-2xl font-extrabold text-amber-300">Por tu nuevo año</h2>
 
-        <div class="bg-yellow-400 text-blue-900 p-6 rounded-3xl shadow-2xl border-4 border-yellow-200 w-full relative flex flex-col items-center"> 
-            <div class="text-8xl my-2 trophy-bounce filter drop-shadow-[0_10px_8px_rgba(0,0,0,0.3)]">
-                🏆
-            </div> 
+        <div class="bg-gradient-to-br from-slate-800 to-slate-900 text-white p-6 rounded-3xl shadow-2xl border-2 border-amber-400/60 w-full relative flex flex-col items-center">
+            <div class="text-7xl my-2 float-slow">
+                🥂
+            </div>
 
-            <p class="font-extrabold text-base leading-relaxed my-2">
-                "Desde que te conocí, todo cambió para mí y ahora la costumbre se ha apoderado de mí, mis días ya no son iguales sin ti."
-            </p> 
+            <p class="font-bold text-base leading-relaxed my-3 text-amber-100">
+                "Brindo por tu vida, por lo increíble que eres y por todo lo bueno que está por venir. Nunca dejes de brillar, Jimmy."
+            </p>
 
-            <div class="mt-4 text-right w-full text-xs font-black tracking-wide uppercase bg-blue-900 text-yellow-300 px-4 py-2 rounded-full shadow">
-                - De Shulamit para Jimmy
-            </div> 
-        </div> 
+            <div class="mt-4 w-full text-xs font-bold tracking-wide uppercase bg-amber-400 text-slate-950 px-4 py-2 rounded-full shadow">
+                - De Shulamit para Jimmy • 17/12
+            </div>
+        </div>
 
-        <button onclick="goToMenu()" class="bg-blue-900 text-yellow-300 border-2 border-yellow-300 font-bold px-6 py-2 rounded-full shadow hover:bg-blue-800"> VOLVER </button> 
+        <button onclick="goToMenu()" class="bg-slate-800 text-amber-300 border border-amber-400/40 font-bold px-6 py-2 rounded-full shadow hover:bg-slate-700 transition">
+            Volver
+        </button>
     </section>
 
 </main>
 
-<script> 
-    let currentPass = ""; 
-    const correctPass = "2409";
+<script>
+    let currentPass = "";
+    const correctPass = "1712";
 
-    function updateDots() { 
-        const dots = document.querySelectorAll('.slot-dot'); 
-        for(let i=0; i<4; i++) { 
-            if(i < currentPass.length) { 
-                dots[i].innerText = "•"; 
-                dots[i].classList.add("bg-red-500", "text-white"); 
-            } else { 
-                dots[i].innerText = "_"; 
-                dots[i].classList.remove("bg-red-500", "text-white"); 
-            } 
-        } 
-    }
-
-    function pressNum(num) { 
-        if(currentPass.length < 4) { 
-            currentPass += num; 
-            updateDots(); 
-        } 
-    }
-
-    function clearPass() { 
-        currentPass = ""; 
-        updateDots(); 
-    }
-
-    function verifyPassword() { 
-        if(currentPass === correctPass) { 
-            document.getElementById('screen-password').classList.add('hidden'); 
-            document.getElementById('screen-envelope').classList.remove('hidden'); 
-        } else { 
-            alert("Contraseña incorrecta. Pista2: Fecha especial (el día que nox conocimos)"); 
-            clearPass(); 
-        } 
-    }
-
-    function goToEnvelope() { 
-        stopEngineAudio();
-        hideAllScreens(); 
-        document.getElementById('screen-envelope').classList.remove('hidden'); 
-    }
-
-    function goToMenu() { 
-        stopEngineAudio();
-        hideAllScreens(); 
-        document.getElementById('screen-menu').classList.remove('hidden'); 
-    }
-
-    function openSection(sectionId) { 
-        hideAllScreens(); 
-        document.getElementById(sectionId).classList.remove('hidden'); 
-
-        if(sectionId === 'section-xblade') {
-            playEngineAudio();
-        } else {
-            stopEngineAudio();
+    function updateDots() {
+        const dots = document.querySelectorAll('.slot-dot');
+        for (let i = 0; i < 4; i++) {
+            if (i < currentPass.length) {
+                dots[i].innerText = "•";
+                dots[i].classList.add("bg-amber-400", "text-slate-950");
+                dots[i].classList.remove("bg-slate-800/90", "text-amber-300");
+            } else {
+                dots[i].innerText = "_";
+                dots[i].classList.remove("bg-amber-400", "text-slate-950");
+                dots[i].classList.add("bg-slate-800/90", "text-amber-300");
+            }
         }
     }
 
-    function hideAllScreens() { 
-        document.getElementById('screen-password').classList.add('hidden'); 
-        document.getElementById('screen-envelope').classList.add('hidden'); 
-        document.getElementById('screen-menu').classList.add('hidden'); 
-        document.getElementById('section-duke').classList.add('hidden'); 
-        document.getElementById('section-urus').classList.add('hidden'); 
-        document.getElementById('section-xblade').classList.add('hidden'); 
+    function pressNum(num) {
+        if (currentPass.length < 4) {
+            currentPass += num;
+            updateDots();
+        }
     }
 
-    function openSongInYouTube() { 
-        const disc = document.getElementById('vinyl-disc'); 
-        disc.classList.add('spinning'); 
-        
+    function clearPass() {
+        currentPass = "";
+        updateDots();
+    }
+
+    function verifyPassword() {
+        if (currentPass === correctPass) {
+            document.getElementById('screen-password').classList.add('hidden');
+            document.getElementById('screen-envelope').classList.remove('hidden');
+        } else {
+            alert("Contraseña incorrecta. Pista: Día y mes de tu cumpleaños (17/12)");
+            clearPass();
+        }
+    }
+
+    function goToEnvelope() {
+        hideAllScreens();
+        document.getElementById('screen-envelope').classList.remove('hidden');
+    }
+
+    function goToMenu() {
+        hideAllScreens();
+        document.getElementById('screen-menu').classList.remove('hidden');
+    }
+
+    function openSection(sectionId) {
+        hideAllScreens();
+        document.getElementById(sectionId).classList.remove('hidden');
+    }
+
+    function hideAllScreens() {
+        document.getElementById('screen-password').classList.add('hidden');
+        document.getElementById('screen-envelope').classList.add('hidden');
+        document.getElementById('screen-menu').classList.add('hidden');
+        document.getElementById('section-carta').classList.add('hidden');
+        document.getElementById('section-fotos').classList.add('hidden');
+        document.getElementById('section-deseo').classList.add('hidden');
+    }
+
+    function openSongInYouTube() {
+        const disc = document.getElementById('vinyl-disc');
+        disc.classList.add('spinning');
         setTimeout(() => {
             window.open('https://youtu.be/ApXoWvfEYVU', '_blank');
         }, 300);
     }
-
-    function playEngineAudio() {
-        const engineAudio = document.getElementById('engineAudio');
-        engineAudio.volume = 0.5;
-        engineAudio.play().catch(e => console.log("Error de reproducción", e));
-    }
-
-    function stopEngineAudio() {
-        const engineAudio = document.getElementById('engineAudio');
-        if(engineAudio) {
-            engineAudio.pause();
-            engineAudio.currentTime = 0;
-        }
-    }
-</script> 
-</body> 
+</script>
+</body>
 </html>
